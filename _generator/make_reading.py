@@ -1,7 +1,7 @@
-"""Writes data/reading.json: the three passages and 41 questions of IELTS 11 | MOCK TEST 1.
+"""Writes data/reading.json: the three passages and 40 questions of IELTS 11 | MOCK TEST 1.
 
 Passages and questions were copied by hand from the teacher's realieltsexams.com account
-(Voynich = Vol 4 Test 5 P3, Plants = Vol 9 Test 11 P2, Apes = Vol 10 Test 1 P3). The passage texts come from
+(Seaweed = Vol 9 Test 7 P1, Plants = Vol 9 Test 11 P2, Apes = Vol 10 Test 1 P3). The passage texts come from
 _scratch/mock1/raw.json, which is NOT part of this repo; pass its path as the first argument.
 
 Run:  python -X utf8 -I _generator/make_reading.py <raw.json>
@@ -29,11 +29,7 @@ def paragraphs(name):
 
 # Obvious typing slips in the source text.
 FIXES = [
-    ("likesome", "like some"),
-    ("Dr Gabriel Landin of", "Dr Gabriel Landini of"),
-    ("grille issued to pick", "grille used to pick"),
-    ("Girolamo Cardano in 1150", "Girolamo Cardano in 1550"),
-    ("an idea. Many", "an idea. Many"),
+    ("livehoods", "livelihoods"),
 ]
 
 
@@ -52,14 +48,14 @@ def passage(n, name, letters, has_sub):
     return {"n": n, "title": title, "sub": sub, "paras": paras}
 
 
-V = "[VOL 4] IELTS Reading Test 5"
+V = "[VOL 9] IELTS Reading Test 7"
 P = "[VOL 9] IELTS Reading Test 11"
 A = "[VOL 10] IELTS Reading Test 1"
 
 p1 = passage(1, V, None, False)
 p2 = passage(2, P, "ABCDEF", True)
 p3 = passage(3, A, None, True)
-assert [len(p["paras"]) for p in (p1, p2, p3)] == [10, 6, 7], [len(p["paras"]) for p in (p1, p2, p3)]
+assert [len(p["paras"]) for p in (p1, p2, p3)] == [8, 6, 7], [len(p["paras"]) for p in (p1, p2, p3)]
 
 TF_LEGEND = [
     ["TRUE", "if the statement agrees with the information"],
@@ -73,47 +69,30 @@ YN_LEGEND = [
 ]
 
 p1["groups"] = [
-    {"type": "tfng", "from": 1, "to": 4, "head": "Questions 1–4",
+    {"type": "tfng", "from": 1, "to": 5, "head": "Questions 1–5",
      "instr": ["Do the following statements agree with the information given in Reading Passage 1?"],
      "legend": TF_LEGEND,
      "items": [
-         {"n": 1, "t": "It is uncertain when the Voynich manuscript was written."},
-         {"n": 2, "t": "Wilfrid Voynich donated the manuscript to the Beinecke Library."},
-         {"n": 3, "t": "Interest in the Voynich manuscript extends beyond that of academics and professional codebreakers."},
-         {"n": 4, "t": "The text of the Voynich manuscript contains just under 70 symbols."},
+         {"n": 1, "t": "Seaweed has been used to feed animals on some Scottish islands for thousands of years."},
+         {"n": 2, "t": "In the 8th century in Japan, eating seaweed was reserved for special occasions."},
+         {"n": 3, "t": "The findings at Monte Verde revealed new information about the significance of women’s roles in prehistoric times."},
+         {"n": 4, "t": "Potash was Norway’s largest export in the 1800s."},
+         {"n": 5, "t": "Dr Kathleen Drew-Baker is more famous in Japan than she is in the UK."},
      ]},
-    {"type": "select", "from": 5, "to": 8, "head": "Questions 5–8",
-     "instr": ["Use the information in the passage to match the people (listed **A–H**) with opinions or deeds below.",
-               "Choose the correct letter, **A–H**.",
-               "**NB** You may use any letter more than once."],
-     "boxTitle": "List of People",
-     "options": {"A": "Gordon Rugg", "B": "Roger Bacon", "C": "William Newbold", "D": "William Friedman",
-                 "E": "Rob Churchill", "F": "Gabriel Landini", "G": "Ren Zandbergen", "H": "Girolamo Cardano"},
-     "letters": list("ABCDEFGH"),
-     "items": [
-         {"n": 5, "t": "The number of times that some words occur make it unlikely that the manuscript is based on an authentic language."},
-         {"n": 6, "t": "Unlike some other similar objects of fascination, people can gain direct access to the Voynich manuscript."},
-         {"n": 7, "t": "The person who wrote the manuscript may not have been entirely sane."},
-         {"n": 8, "t": "It is likely that the author of the manuscript is the same person as suggested by Wilfrid Voynich."},
-     ]},
-    {"type": "summary", "from": 9, "to": 13, "head": "Questions 9–13",
-     "instr": ["Complete the sentences below.",
-               "Choose **NO MORE THAN TWO WORDS AND/OR A NUMBER** from the passage for each answer."],
+    {"type": "summary", "from": 6, "to": 13, "head": "Questions 6–13",
+     "instr": ["Complete the table below.", "Choose **ONE WORD ONLY** from the passage for each answer."],
      "title": "",
-     "text": ("William Newbold believed that the author of the Voynich manuscript had been able to look at cells through a [[9]]. "
-              "Other researchers later demonstrated that there were flaws in his argument.\n"
-              "William Friedman concluded that the manuscript was written in an artificial language that was based on [[10]]. "
-              "He couldn’t find out the meaning of this language but he believed that the [[11]] would continue to bring advances in codebreaking.\n"
-              "Dr Gabriel Landini used a system known as [[12]] in his research, and claims to have demonstrated the presence of genuine words.\n"
-              "Dr Gordon Rugg’s system involved a grille, that made it possible to quickly select symbols that appeared in a [[13]]. "
-              "Rugg’s conclusion was that the manuscript lacked genuine meaning.")},
-    {"type": "mcq", "from": 14, "to": 14, "head": "Question 14",
-     "instr": ["Choose the correct letter, **A, B, C or D**."],
-     "items": [{"n": 14, "q": "The writer’s main aim in this passage is to",
-                "options": {"A": "explain the meaning of the manuscript.",
-                            "B": "determine the true identity of the manuscript’s author.",
-                            "C": "describe the numerous attempts to decode the manuscript.",
-                            "D": "identify which research into the manuscript has had the most media coverage."}}]},
+     "text": ("## Japanese seaweed industry\n"
+              "• was destroyed by pollution and [[6]] in 1948\n"
+              "• recovered as a result of Kathleen Drew-Baker’s research into [[7]], a seaweed species similar to nori\n"
+              "## Seaweed farming in the USA\n"
+              "• new methods have resulted in the type of seaweed called [[8]] becoming a successful crop\n"
+              "• has provided an alternative source of income for [[9]]\n"
+              "## Seaweed production in the future\n"
+              "• may be used to minimise the harmful effects of various [[10]] produced by different industries\n"
+              "• the cost of production and shortage of [[11]] may be preventing growth of the industry in Europe\n"
+              "• could create very large numbers of new [[12]]\n"
+              "• could be used instead of oil to power a small percentage of [[13]]")},
 ]
 
 HEADINGS = {
@@ -215,11 +194,32 @@ p3["groups"] = [
      ]},
 ]
 
+
+def _dec(m):
+    return str(int(m.group(0)) - 1)
+
+
+def shift_down(p):
+    """The groups were written with the old numbering (Passage 1 had 14 questions); Seaweed has 13."""
+    for g in p["groups"]:
+        g["from"] -= 1
+        g["to"] -= 1
+        g["head"] = re.sub(r"\d+", _dec, g["head"])
+        g["instr"] = [re.sub(r"(?<=Questions )(\d+)–(\d+)", lambda m: f"{int(m.group(1)) - 1}–{int(m.group(2)) - 1}", t) for t in g["instr"]]
+        for it in g.get("items", []):
+            it["n"] -= 1
+        if "text" in g:
+            g["text"] = re.sub(r"\[\[(\d+)\]\]", lambda m: f"[[{int(m.group(1)) - 1}]]", g["text"])
+
+
+shift_down(p2)
+shift_down(p3)
+
 out = {"passages": [p1, p2, p3]}
 (ROOT / "data").mkdir(exist_ok=True)
 (ROOT / "data" / "reading.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf8")
 nums = sorted(it["n"] for p in out["passages"] for g in p["groups"] for it in (g.get("items") or []))
 gaps = sorted(int(x) for p in out["passages"] for g in p["groups"] for x in re.findall(r"\[\[(\d+)\]\]", g.get("text", "")))
 allq = sorted(set(nums + gaps))
-assert allq == list(range(1, 42)), allq
+assert allq == list(range(1, 41)), allq
 print("passages", [len(p["paras"]) for p in out["passages"]], "questions", len(allq))

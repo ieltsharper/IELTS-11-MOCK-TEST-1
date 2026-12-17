@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TITLE = "IELTS 11 | MOCK TEST 1"
-TOTAL = 41
+TOTAL = 40
 CSP = ("default-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; "
        "script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; object-src 'none'; "
        "base-uri 'none'; form-action 'none'")
@@ -148,7 +148,7 @@ def render_summary(g):
     if g.get("options"):
         out.append(option_list(g.get("boxTitle", ""), g["options"]))
     letters = g.get("letters") if g.get("options") else None
-    out.append('<div class="content">%s</div></section>' % "".join("<p>%s</p>" % with_gaps(t, letters) for t in g["text"].split("\n")))
+    out.append('<div class="content">%s</div></section>' % "".join(("<p><strong>%s</strong></p>" % esc(t[3:]) if t.startswith("## ") else "<p>%s</p>" % with_gaps(t, letters)) for t in g["text"].split("\n")))
     return "".join(out)
 
 
@@ -198,7 +198,7 @@ def build_index(rea):
     return head(TITLE) + """<body class="mock-home">
 """ + TOPBAR % "IELTS Harper Portal" + """<main class="container">
 <h1>IELTS 11 | MOCK TEST 1</h1>
-<p class="summary">Reading (60 minutes, 41 questions), taken in test mode.</p>
+<p class="summary">Reading (60 minutes, 40 questions), taken in test mode.</p>
 <section class="q-group" id="rules-card">
 <h2>Before you start</h2>
 """ + RULES + """
@@ -218,7 +218,7 @@ def build_index(rea):
 <section class="q-group" id="tests-card">
 <h2>Choose a test</h2>
 <ul class="menu-list mock-menu">
-<li><a href="reading.html" id="go-reading" class="locked-link"><span><span class="item-title">Reading</span><span class="item-note">3 passages · 41 questions · 60 minutes</span></span><span class="state" id="st-reading">Not started</span></a></li>
+<li><a href="reading.html" id="go-reading" class="locked-link"><span><span class="item-title">Reading</span><span class="item-note">3 passages · 40 questions · 60 minutes</span></span><span class="state" id="st-reading">Not started</span></a></li>
 </ul>
 <p class="note" id="home-msg" role="status"></p>
 </section>
@@ -285,12 +285,12 @@ def build_reading(data):
             % (p["n"], p["n"], p["n"], esc(p["title"]), sub, "".join(paras), first, last, p["n"], qs))
     tabs = part_tabs(["Passage %d" % p["n"] for p in ps], "r")
     gate = GATE % ("Reading test",
-                   '<p>You have <strong>60 minutes</strong> to read three passages and answer 41 questions. There is no extra time to copy answers. When the time is up, your answers are submitted automatically.</p>',
+                   '<p>You have <strong>60 minutes</strong> to read three passages and answer 40 questions. There is no extra time to copy answers. When the time is up, your answers are submitted automatically.</p>',
                    RULES, "Start the Reading test")
-    return (head(TITLE + " · Reading", annotate=True) + '<body class="reading mock locked" data-section="reading" data-total="41" data-minutes="60">\n' + TOPBAR % "IELTS 11 | MOCK TEST 1"
+    return (head(TITLE + " · Reading", annotate=True) + '<body class="reading mock locked" data-section="reading" data-total="40" data-minutes="60">\n' + TOPBAR % "IELTS 11 | MOCK TEST 1"
             + '<div class="toolbar" role="region" aria-label="Test controls"><p class="toolbar-title">Reading</p>'
             '<div class="timer-wrap"><span class="timer" id="timer" role="timer" aria-label="Time left">60:00</span></div>'
-            '<p class="answered"><strong id="answered">0</strong> / 41 answered</p>'
+            '<p class="answered"><strong id="answered">0</strong> / 40 answered</p>'
             '<div class="actions"><button type="button" class="btn btn-primary" id="submit-btn">Submit</button></div></div>\n'
             '<nav class="part-tabs" aria-label="Passages">' + tabs + '</nav>\n'
             '<main class="parts" id="qpane">' + "".join(panes) + '</main>\n'

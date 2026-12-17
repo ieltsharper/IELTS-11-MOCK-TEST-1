@@ -108,7 +108,6 @@
                 (i.given ? esc(i.given) : '<span class="blank">(blank)</span>') + '</td><td>' + esc(i.right) +
                 '</td><td class="mark" aria-label="' + (i.ok ? 'correct' : 'wrong') + '">' + (i.ok ? '✓' : '✗') + '</td></tr>';
             }).join('') + '</tbody></table>' +
-            '<p class="res-note">The band is read from the 40-question table: your score is scaled from 41 to 40 first.</p>' +
             '<p class="res-guide"><a class="btn" href="explanations.html" target="_blank" rel="noopener">Open the explanations (Vietnamese)</a></p></section>';
         });
         out.innerHTML = '<p class="res-score">Total: <strong>' + total + ' / ' + max + '</strong></p>' + html;
