@@ -1,0 +1,498 @@
+{
+ "passages": [
+  {
+   "n": 1,
+   "title": "The Voynich Manuscript",
+   "sub": "",
+   "paras": [
+    {
+     "l": "",
+     "t": "The starkly modern Beinecke Library at Yale University is home to some of the most valuable books in the world: first folios of Shakespeare, Gutenberg Bibles and manuscripts from the early Middle Ages. Yet the library's most controversial possession is an unprepossessing vellum manuscript about the size of a hardback book, containing 240-odd pages of drawings and text of unknown age and authorship. Catalogued as MS408, the manuscript would attract little attention were it not for the fact that the drawings hint at esoteric knowledge, while the text seems to be some sort of code – one that no-one has been able to break. It's known to scholars as the Voynich manuscript, after the American book dealer Wilfrid Voynich, who bought the manuscript from a Jesuit college in Italy in 1912."
+    },
+    {
+     "l": "",
+     "t": "Over the years, the manuscript has attracted the attention of everyone from amateur dabblers to top codebreakers, all determined to succeed where countless others have failed. Academic research papers, books and websites are devoted to making sense of the contents of the manuscript, which are freely available to all. 'Most other mysteries involve second-hand reports,' says Dr Gordon Rugg of Keele University, a leading Voynich expert. But this is one that you can see for yourself."
+    },
+    {
+     "l": "",
+     "t": "It is certainly strange: page after page of drawings of weird plants, astrological symbolism and human figures, accompanied by a script that looks like some form of shorthand. What does it say and what are the drawings about? Voynich himself believed that the manuscript was the work of the 13th-century English monk Roger Bacon, famed for his knowledge of alchemy, philosophy and science. In 1921 Voynich's view that Bacon was the writer appeared to win support from the work of William Newbold, Professor of Philosophy at the University of Pennsylvania, who claimed to have found the key to the cipher system used by Bacon. According to Newbold, the manuscript proved that Bacon had access to a microscope centuries before they were supposedly first invented. The claim that this medieval monk had observed living cells created a sensation. It soon became clear, however, that Newbold had fallen victim to wishful thinking. Other scholars showed that his 'decoding' methods produced a host of possible interpretations."
+    },
+    {
+     "l": "",
+     "t": "The Voynich manuscript has continued to defy the efforts of world-class experts. In 1944, a team was assembled to tackle the mystery, led by William Friedman, the renowned American codebreaker. They began with the most basic codebreaking task: analysing the relative frequencies of the characters making up the text, looking for signs of an underlying structure. Yet Friedman's team soon found themselves in deep water. The precise size of the ‘alphabet' of the Voynich manuscript was unclear: it's possible to make out more than 70 distinct symbols among the 170,000-character text. Furthermore, Friedman discovered that some words and phrases appeared more often than expected in a standard language, casting doubt on claims that the manuscript concealed a real language, as encryption typically reduces word frequencies."
+    },
+    {
+     "l": "",
+     "t": "Friedman concluded that the most plausible resolution of this paradox was that 'Voynichese' is some sort of specially created artificial language, whose words are devised from concepts, rather than linguistics. So, could the Voynich manuscript be the earliest known example of an artificial language? 'Friedman’s hypothesis commands respect because of the lifetime of cryptanalytical expertise he brought to bear,' says Rob Churchill, co-author of The Voynich Manuscript, that still leaves a host of questions unanswered, however, such as the identity of the author and the meaning of the bizarre drawings. 'It does little to advance our understanding of the manuscript as a whole,' says Churchill."
+    },
+    {
+     "l": "",
+     "t": "Even though Friedman was working more than 60 years ago, he suspected that major insights would come from using the device that had already transformed codebreaking: the computer. In this he was right – it is now the key tool for uncovering clues about the manuscript’s language."
+    },
+    {
+     "l": "",
+     "t": "The insights so far have been perplexing. For example, in 2001 another leading Voynich scholar, Dr Gabriel Landini of Birmingham University in the UK, published the results of his study of the manuscript using a pattern-detecting method called spectral analysis. This revealed evidence that the manuscript contains genuine words, rather than random nonsense, consistent with the existence of some underlying natural language. Yet the following year, Voynich expert Ren Zandbergen of the European Space Agency in Darmstadt, Germany showed that the entropy of the text (a measure of the rate of transfer of information) was consistent with Friedman's suspicions that an artificial language had been used."
+    },
+    {
+     "l": "",
+     "t": "Many are convinced that the Voynich manuscript isn't a hoax. For how could a medieval hoaxer create so many tell-tale signs of a message from random nonsense? Yet even this has been challenged in new research by Rugg. Using a system, first published by the Italian mathematician Girolamo Cardano in 1550, in which a specially constructed grille used to pick out symbols from a table, Rugg found he could rapidly generate text with many of the basic traits of the Voynich manuscript. Publishing his results in 2004, Rugg stresses that he hadn't set out to prove the manuscript a hoax. 'I simply demonstrated that it's feasible to hoax something this complex in a few months,' he says."
+    },
+    {
+     "l": "",
+     "t": "Inevitably, others beg to differ. Some scholars, such as Zandbergen, still suspect the text has genuine meaning, though believe it may never be decipherable. Others, such as Churchill, have suggested that the sheer weirdness of the illustrations and text hint at an author who had lost touch with reality."
+    },
+    {
+     "l": "",
+     "t": "What is clear is that the book-sized manuscript kept under lock and key at Yale University has lost none of its fascination. 'Many derive great intellectual pleasure from solving puzzles,' says Rugg. 'The Voynich manuscript is as challenging a puzzle as anyone could ask for.'"
+    }
+   ],
+   "groups": [
+    {
+     "type": "tfng",
+     "from": 1,
+     "to": 4,
+     "head": "Questions 1–4",
+     "instr": [
+      "Do the following statements agree with the information given in Reading Passage 1?"
+     ],
+     "legend": [
+      [
+       "TRUE",
+       "if the statement agrees with the information"
+      ],
+      [
+       "FALSE",
+       "if the statement contradicts the information"
+      ],
+      [
+       "NOT GIVEN",
+       "if there is no information on this"
+      ]
+     ],
+     "items": [
+      {
+       "n": 1,
+       "t": "It is uncertain when the Voynich manuscript was written."
+      },
+      {
+       "n": 2,
+       "t": "Wilfrid Voynich donated the manuscript to the Beinecke Library."
+      },
+      {
+       "n": 3,
+       "t": "Interest in the Voynich manuscript extends beyond that of academics and professional codebreakers."
+      },
+      {
+       "n": 4,
+       "t": "The text of the Voynich manuscript contains just under 70 symbols."
+      }
+     ]
+    },
+    {
+     "type": "select",
+     "from": 5,
+     "to": 8,
+     "head": "Questions 5–8",
+     "instr": [
+      "Use the information in the passage to match the people (listed **A–H**) with opinions or deeds below.",
+      "Choose the correct letter, **A–H**.",
+      "**NB** You may use any letter more than once."
+     ],
+     "boxTitle": "List of People",
+     "options": {
+      "A": "Gordon Rugg",
+      "B": "Roger Bacon",
+      "C": "William Newbold",
+      "D": "William Friedman",
+      "E": "Rob Churchill",
+      "F": "Gabriel Landini",
+      "G": "Ren Zandbergen",
+      "H": "Girolamo Cardano"
+     },
+     "letters": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+     ],
+     "items": [
+      {
+       "n": 5,
+       "t": "The number of times that some words occur make it unlikely that the manuscript is based on an authentic language."
+      },
+      {
+       "n": 6,
+       "t": "Unlike some other similar objects of fascination, people can gain direct access to the Voynich manuscript."
+      },
+      {
+       "n": 7,
+       "t": "The person who wrote the manuscript may not have been entirely sane."
+      },
+      {
+       "n": 8,
+       "t": "It is likely that the author of the manuscript is the same person as suggested by Wilfrid Voynich."
+      }
+     ]
+    },
+    {
+     "type": "summary",
+     "from": 9,
+     "to": 13,
+     "head": "Questions 9–13",
+     "instr": [
+      "Complete the sentences below.",
+      "Choose **NO MORE THAN TWO WORDS AND/OR A NUMBER** from the passage for each answer."
+     ],
+     "title": "",
+     "text": "William Newbold believed that the author of the Voynich manuscript had been able to look at cells through a [[9]]. Other researchers later demonstrated that there were flaws in his argument.\nWilliam Friedman concluded that the manuscript was written in an artificial language that was based on [[10]]. He couldn’t find out the meaning of this language but he believed that the [[11]] would continue to bring advances in codebreaking.\nDr Gabriel Landini used a system known as [[12]] in his research, and claims to have demonstrated the presence of genuine words.\nDr Gordon Rugg’s system involved a grille, that made it possible to quickly select symbols that appeared in a [[13]]. Rugg’s conclusion was that the manuscript lacked genuine meaning."
+    },
+    {
+     "type": "mcq",
+     "from": 14,
+     "to": 14,
+     "head": "Question 14",
+     "instr": [
+      "Choose the correct letter, **A, B, C or D**."
+     ],
+     "items": [
+      {
+       "n": 14,
+       "q": "The writer’s main aim in this passage is to",
+       "options": {
+        "A": "explain the meaning of the manuscript.",
+        "B": "determine the true identity of the manuscript’s author.",
+        "C": "describe the numerous attempts to decode the manuscript.",
+        "D": "identify which research into the manuscript has had the most media coverage."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "How do plants talk to each other?",
+   "sub": "Research shows that plants communicate and interact with each other in surprisingly subtle and sophisticated ways",
+   "paras": [
+    {
+     "l": "A",
+     "t": "In 1983, plant scientists Jack Schultz and Ian Baldwin reported that healthy young maple trees increased their defense systems when exposed to maples that had been damaged by plant-eating (herbivorous) insects. The injured trees, they suggested, were alerting neighbors to the presence of a predator by releasing chemical signals into the air. But the plant research community did not accept this. The results were difficult to replicate, critics pointed out. Many also questioned how a trait could be evolutionarily stable if it benefited neighboring plants but not the plant releasing the signal. By the late 1980s, most ecologists felt that Schultz and Baldwin’s ideas had been discredited."
+    },
+    {
+     "l": "B",
+     "t": "A decade later, however, a number of more carefully designed experiments began to yield convincing indications to the contrary. In 2000, evolutionary ecologist Richard Karban showed that wild tobacco plants became resistant to herbivores when grown in close proximity to sagebrush plants whose leaves had been damaged by cutting. This change appeared to be in response to chemicals – known as volatile organic compounds or VOCs – released by the sagebrush plants. Other researchers soon reported similar VOC-induced defense responses in several other plants, including lima bean, broad bean, barley, and corn. And in 2006, Karban showed that VOCs released by damaged sagebrush induce herbivore resistance in plants growing at distances of up to 60 cm, well within the range of sagebrush neighbors in nature."
+    },
+    {
+     "l": "C",
+     "t": "But the question still remains: 'Why should a plant waste valuable resources on a function which has no obvious advantage for it?' One hypothesis is that external communication channels are merely an extension of within-plant signaling. In sagebrush, lima bean, and poplar, VOCs released from damaged parts of a plant induce resistance in intact sections of the same plant, suggesting that each individual plant uses the signals to coordinate its own physiological responses to protect itself. Karban agrees, saying, 'The interplant signaling we see may be a result of plants co-opting that process.' Alternatively, VOC-based signaling between plants may have been favored because it enhances the 'extended fitness' of the sender by aiding related plants of the same species: a strategy known as kin selection."
+    },
+    {
+     "l": "D",
+     "t": "Over the past few years, a team led by Ariel Novoplansky of Ben-Gurion University of the Negev in Israel seems to have found proof that distress signals can be passed through the plants' roots. They planted garden pea plants in rows and subjected the first in each row to conditions similar to those experienced in a drought. They then evaluated the response by measuring the microscopic holes on leaves, known as pores, which react when there is a shortage of water. After fifteen minutes, the stressed plant was seen to be closing its pores, followed by all of its neighbors, one by one. Importantly, in a control setup where root contact between neighboring plants was blocked, pores stayed open. Meanwhile, David Johnson's team at the University of Aberdeen in Scotland have been studying the labyrinths of hair-like fungi that occur around the roots of most plants. These fungi are involved in an important two-way relationship: in exchange for sugars, they provide plants with much-needed phosphorus and nitrogen. Research in which broad bean plants were infested with aphids – small herbivorous insects – revealed that these networks also served as a channel for warning neighboring plants of the infestation."
+    },
+    {
+     "l": "E",
+     "t": "Monica Gagliano of the University of Western Australia believes that plants may even use sounds to alert their neighbors. In one study, she demonstrated that chili plant seedlings grown next to fennel plants developed more quickly than seedlings grown with other chili plants. Gagliano and her colleagues suspect the chili plants were compensating for the presence of the fennel, which is known to release chemicals that inhibit the growth of other plants. Remarkably, however, all known plant communication pathways – airborne volatiles, root contact, and common fungal networks – were blocked. The results begged for an alternative explanation. 'We think this other channel of communication might be acoustic,' says Gagliano. But behavioral ecologist Carel ten Cate of the University of Leiden in the Netherlands points out that taking advantage of such benefits would require sensory mechanisms yet to be described in plants. Despite widespread skepticism, Gagliano has received some encouragement. Richard Karban, for example, is cautiously enthusiastic. 'Whether or not the explanation she favors is the right one,' he says, 'I think that she's gotten results that, as a field, we need to come to grips with.'"
+    },
+    {
+     "l": "F",
+     "t": "Researchers believe that knowledge of this phenomenon would actually be applied to agriculture, and lead to the cultivation of hardier crops. They all agree that there is still much work to be done. 'Applying our limited knowledge [of plant-communication mechanisms] to agriculture is a big jump,' says Johnson, 'but it is definitely on the horizon.' Nevertheless, one message has emerged loud and clear from those studying this new realm of botanical interaction: despite not possessing eyes, ears, or a nervous system, plants are anything but uncommunicative. 'When I did my PhD [in the late 1980s], all this stuff was considered very weird,' recalls Ariel Novoplansky. 'Today, there’s no doubt. We now recognise that plants are capable of some very sophisticated exchanges of information with other plants. This idea is not strange anymore.'"
+    }
+   ],
+   "groups": [
+    {
+     "type": "select",
+     "from": 15,
+     "to": 20,
+     "head": "Questions 15–20",
+     "instr": [
+      "Reading Passage 2 has six paragraphs, **A–F**.",
+      "Choose the correct heading for each paragraph from the list of headings below.",
+      "Write the correct number, **i–viii**."
+     ],
+     "boxTitle": "List of Headings",
+     "options": {
+      "i": "Sending messages underground",
+      "ii": "Potential advantages for farmers",
+      "iii": "The widespread rejection of an idea",
+      "iv": "One species accelerating growth in another",
+      "v": "Some obstacles to plant communication",
+      "vi": "Evidence leading to renewed belief in a theory",
+      "vii": "New technologies which helped researchers",
+      "viii": "A suggested benefit to the sender of plant communication"
+     },
+     "letters": [
+      "i",
+      "ii",
+      "iii",
+      "iv",
+      "v",
+      "vi",
+      "vii",
+      "viii"
+     ],
+     "items": [
+      {
+       "n": 15,
+       "t": "Paragraph A"
+      },
+      {
+       "n": 16,
+       "t": "Paragraph B"
+      },
+      {
+       "n": 17,
+       "t": "Paragraph C"
+      },
+      {
+       "n": 18,
+       "t": "Paragraph D"
+      },
+      {
+       "n": 19,
+       "t": "Paragraph E"
+      },
+      {
+       "n": 20,
+       "t": "Paragraph F"
+      }
+     ]
+    },
+    {
+     "type": "summary",
+     "from": 21,
+     "to": 24,
+     "head": "Questions 21–24",
+     "instr": [
+      "Complete the summary below.",
+      "Choose **ONE WORD ONLY** from the passage for each answer."
+     ],
+     "title": "Plant communication research in Israel and Scotland",
+     "text": "Plants may send messages via their [[21]] according to Ariel Novoplansky of Ben-Gurion University in Israel. In one study, Novoplansky’s team planted rows of garden peas, and created conditions like a [[22]] around the first plant in each row. The plants responded by closing the tiny holes on their leaf surfaces, known as pores. They then appeared to signal to other plants nearby, causing them to respond in a similar way.\nResearch at the University of Aberdeen in Scotland, meanwhile, has focused on the networks of [[23]] which connect the plants beneath the soil. These structures, which extract sugars from the plants and supply them with phosphorus and nitrogen, also seem to play a key role in plant communication. Experiments involving broad bean plants and plant-eating insects called [[24]] have also produced some interesting results."
+    },
+    {
+     "type": "select",
+     "from": 25,
+     "to": 27,
+     "head": "Questions 25–27",
+     "instr": [
+      "Look at the following statements (Questions 25–27) and the list of researchers below.",
+      "Match each statement with the correct researcher, **A–E**."
+     ],
+     "boxTitle": "List of Researchers",
+     "options": {
+      "A": "Richard Karban",
+      "B": "Ariel Novoplansky",
+      "C": "David Johnson",
+      "D": "Monica Gagliano",
+      "E": "Carel ten Cate"
+     },
+     "letters": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "items": [
+      {
+       "n": 25,
+       "t": "It is likely that research into plant communication will one day help to improve our food supply."
+      },
+      {
+       "n": 26,
+       "t": "Plant communication could occur as a consequence of internal mechanisms intended to help a single plant."
+      },
+      {
+       "n": 27,
+       "t": "Attitudes towards plant communication have changed greatly in recent decades."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Rights for apes",
+   "sub": "Humans have rights, other animals don’t – no matter how human-like they are. Kate Douglas investigates the controversial campaign to get that changed",
+   "paras": [
+    {
+     "l": "",
+     "t": "A growing number of people across the world are attempting to persuade governments to grant great apes rudimentary ‘human rights’. They argue that great apes are enough like us to deserve special treatment over other animals. The campaign has gathered momentum over the past few years and is stirring up a good deal of controversy. Various religious groups and the human rights charity, Amnesty International, point out that we have a long way to go to secure rights for humans before we start thinking about animals. Other critics argue that the proposal is not radical enough and should be extended to other intelligent social animals such as elephants and dolphins, and potentially to all animals."
+    },
+    {
+     "l": "",
+     "t": "The Great Ape Project (GAP) is an international organisation that has been lobbying for legal rights for apes since 1993. The project has had some degree of success. New Zealand considered the possibility of extending human rights to great apes in 1999 as part of its new animal welfare bill. In the end, the bill did not go as far as granting apes individual legal rights, but did give them special status. Testing or teaching involving apes now requires government approval and must demonstrate that any likely benefits are not outweighed by harm to the individual animal. In effect that means no biomedical testing, only studies that increase our understanding of these species. The practice of using apes in biomedical research has also effectively ended in Europe now. So with all this legal protection in place, what’s the big deal about individual rights? GAP campaigners say that these regulations don’t go far enough and they still allow people who own great apes to lawfully neglect their needs. Michele Stumpe, a lawyer based in the US, points out that without rights, animals are mere property and their owners have no obligation to consider their best interests. Legally, however, only ‘persons’ can have ‘rights’, which is why the law needs to be changed to recognise the ‘personhood’ of apes."
+    },
+    {
+     "l": "",
+     "t": "Stumpe says that one reason for the resistance is the use of terms like ‘rights’ and personhood’. It seems like a radical idea and that scares people, but when we talk about rights, it really just means protection in layman’s terms,’ she says. For the philosopher Peter Singer (Princeton University), the opposition runs deeper than just semantics. He says the great apes are ‘the victims of arbitrary discrimination’, or what he calls ‘speciesism’. He makes an argument on moral grounds for extending human rights to all beings that show intelligence and awareness – including some level of self-awareness – and have emotional and social needs. That means going beyond the boundaries of our own species – and therein lies the problem. ‘It’s that gulf between humans and animals that people want to maintain,’ he says. Others take a similar view. It requires a radical shift in people’s ideas about themselves, according to Ian Redmond, chief consultant for the UN Great Apes Survival Project. Gary Francione, a leading animal-rights lawyer from Rutgers University in Newark, New Jersey, and a member of the original GAP group, calls it ‘spiritual superiority. ‘We just think we’re special because we’re human.’"
+    },
+    {
+     "l": "",
+     "t": "Those less sympathetic to the animal rights agenda see things rather differently. Some argue that beyond the species barrier lies a slippery slope. ‘Mice share around 90 per cent of human DNA: should they get 90 per cent of human rights?’ asks geneticist Steve Jones from University College, London. He is concerned that giving rights to great apes would be the beginning of the end of all research with animals. Singer accepts that there is a question about where you draw the line, but sees no reason for that to stop society from taking the first step. ‘The strongest and clearest case is with great apes, but we’re open to arguments that it could be extended to other mammals,’ he says."
+    },
+    {
+     "l": "",
+     "t": "Some take it even further. Francione no longer supports the idea of extending rights to great apes on the basis that their minds are like ours. Instead, he argues that all sentient beings should have just one right: the right not to be treated as the property of humans. He believes his approach has the advantage of simplicity, because sentience – the ability to feel pain or distress – is an objective quality, and because it would bring an end to captive animals altogether. It would make it illegal to breed any animals, including agricultural animals and even pets, his ideas highlight a logical inconsistency at the heart of the GAP agenda: it seeks to give legal rights to animals but does not give them the right to be free. Francione’s approach is certainly several steps too far for many people."
+    },
+    {
+     "l": "",
+     "t": "It is not clear what GAP’s proposals mean for wild apes, and even some of the animals’ most outspoken defenders are not convinced that giving them human rights is the best way to protect them. Primatologist Frans de Waal, from the Yerkes Regional Primate Research Center in Atlanta, US, says ‘The concept of rights applies only to those capable of carrying responsibilities within our society.’ He believes the emphasis should be on the obligations humans have towards other animals, both for their care and for their conservation."
+    },
+    {
+     "l": "",
+     "t": "Redmond, on the other hand, suggests that applying GAP principles to wild populations might lead to increased penalties for killing apes or even give them land rights, though he admits the latter is unlikely. At the very least, an increased regard for the well-being of apes among people in western countries would lead to a decreased demand for animals being kidnapped from the wild and then exported to zoos, wildlife parks or private collectors."
+    }
+   ],
+   "groups": [
+    {
+     "type": "summary",
+     "from": 28,
+     "to": 32,
+     "head": "Questions 28–32",
+     "instr": [
+      "Complete the summary using the list of words, **A–J**, below.",
+      "Write the correct letter, **A–J**."
+     ],
+     "title": "",
+     "boxTitle": "List of Words",
+     "options": {
+      "A": "experience",
+      "B": "well-being",
+      "C": "knowledge",
+      "D": "regulations",
+      "E": "charities",
+      "F": "research",
+      "G": "dolphins",
+      "H": "needs",
+      "J": "species"
+     },
+     "letters": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "J"
+     ],
+     "text": "Some people believe that the campaign to grant human rights to the great apes does not go far enough. They want it to include other [[28]] that are judged to demonstrate understanding. One country introduced [[29]] which went some way to protecting the apes. As a result, anyone who is interested in using apes for [[30]] must first obtain the official go-ahead from the state. They will have to prove that any advances gained do not come at the expense of the animal’s [[31]]. So researchers can now only work on projects that may lead to the acquisition of further [[32]] about the way apes function and interact."
+    },
+    {
+     "type": "mcq",
+     "from": 33,
+     "to": 37,
+     "head": "Questions 33–37",
+     "instr": [
+      "Choose the correct letter, **A, B, C or D**."
+     ],
+     "items": [
+      {
+       "n": 33,
+       "q": "Why does Stumpe refer to ‘layman’s terms’?",
+       "options": {
+        "A": "to show that many people hold extreme views about animals.",
+        "B": "to suggest that campaigners are reluctant to criticise the law.",
+        "C": "to suggest that such inflated terminology is unnecessary.",
+        "D": "to argue that most people are not interested in protecting animals."
+       }
+      },
+      {
+       "n": 34,
+       "q": "According to Singer, what is the root of the problem?",
+       "options": {
+        "A": "Levels of intelligence and awareness differ between species.",
+        "B": "People disagree on how intelligent animals like apes are.",
+        "C": "Moral principles are not easy for everyone to understand.",
+        "D": "Human beings want to see themselves as separate from animals."
+       }
+      },
+      {
+       "n": 35,
+       "q": "If Francione’s current idea was implemented,",
+       "options": {
+        "A": "sentient animals could not be kept in cages.",
+        "B": "any form of large-scale agriculture would cease to exist.",
+        "C": "great apes would be granted all the same rights as humans.",
+        "D": "people could no longer offer shelter to an animal."
+       }
+      },
+      {
+       "n": 36,
+       "q": "What is the writer’s attitude to Francione’s theory?",
+       "options": {
+        "A": "She is suspicious of the reasoning behind it.",
+        "B": "She is doubtful of its chances of being generally accepted.",
+        "C": "She is reassured by the impartial way it is expressed.",
+        "D": "She is pleased by its logical development."
+       }
+      },
+      {
+       "n": 37,
+       "q": "How does de Waal change the perspective of the animal rights discussion?",
+       "options": {
+        "A": "He recommends focusing on the way people look after animals.",
+        "B": "He would give rights only to those animals with a moral sense.",
+        "C": "He says that society should learn to be responsible for all of humanity.",
+        "D": "He thinks that conservation of endangered species should come first."
+       }
+      }
+     ]
+    },
+    {
+     "type": "tfng",
+     "from": 38,
+     "to": 41,
+     "head": "Questions 38–41",
+     "instr": [
+      "Do the following statements agree with the claims of the writer in Reading Passage 3?"
+     ],
+     "labels": [
+      "YES",
+      "NO",
+      "NOT GIVEN"
+     ],
+     "legend": [
+      [
+       "YES",
+       "if the statement agrees with the claims of the writer"
+      ],
+      [
+       "NO",
+       "if the statement contradicts the claims of the writer"
+      ],
+      [
+       "NOT GIVEN",
+       "if it is impossible to say what the writer thinks about this"
+      ]
+     ],
+     "items": [
+      {
+       "n": 38,
+       "t": "Particularly valuable animals in captivity are more likely to be protected by law."
+      },
+      {
+       "n": 39,
+       "t": "de Waal highlights the need to give human rights to higher order animals."
+      },
+      {
+       "n": 40,
+       "t": "If GAP beliefs were implemented in the wild, the survival rate of the larger apes would increase."
+      },
+      {
+       "n": 41,
+       "t": "If people in Western countries, for example, learned to consider apes’ needs, fewer apes would be captured for sale."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
