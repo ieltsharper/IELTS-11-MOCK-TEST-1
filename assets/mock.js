@@ -1,12 +1,11 @@
-/* IELTS 11 | MOCK TEST 1: test mode (Reading only).
- * Home page: name gate. Test page: Reading (60-minute timer).
+/* IELTS 11 | MOCK TEST 1: test mode.
+ * Home page: name gate. Test pages: Listening (audio plays once, no pause) and Reading (60-minute timer).
  * The answer key is not on this site: the answers are sent to the portal, which marks them.
  * Leaving the page (other tab, window or app) is counted; the third time submits the test automatically. */
 (function () {
   'use strict';
 
   var TEST = 'ielts11-mock-1';
-  var SECTIONS = ['reading'];
   var API_URL = 'https://script.google.com/macros/s/AKfycbwKm1zvqca2-WO20f49M4mNW2qn9Aq4uxJZ3_bnQrErWPL5TN4jHycXZUQBDJ1W7wWg/exec';
   var NAME_KEY = 'ih-reading:name';
   var MAX_LEAVES = 3;
@@ -32,7 +31,7 @@
   var script = document.currentScript;
   var PAGE = script ? script.getAttribute('data-page') : '';
   function bothDone(n) {
-    return SECTIONS.every(function (s) { var st = readState(s, n); return st && st.submitted; });
+    return ['listening', 'reading'].every(function (s) { var st = readState(s, n); return st && st.submitted; });
   }
   function post(action, payload) {
     return fetch(API_URL, {
@@ -45,10 +44,10 @@
   /* ------------------------------------------------------------------ home */
   function home() {
     var form = $('#name-form'), input = $('#nm-input'), err = $('#nm-error'), who = $('#who');
-    var links = { reading: $('#go-reading') };
+    var links = { listening: $('#go-listening'), reading: $('#go-reading') };
     function started() {
       var n = storedName();
-      return !!n && SECTIONS.some(function (s) { var st = readState(s, n); return st && st.started; });
+      return !!n && ['listening', 'reading'].some(function (s) { var st = readState(s, n); return st && st.started; });
     }
     function draw() {
       var n = storedName();
@@ -60,7 +59,7 @@
         var cb = $('#change-name');
         if (cb) cb.addEventListener('click', function () { try { localStorage.removeItem(NAME_KEY); } catch (e) { /* ignore */ } draw(); input.focus(); });
       }
-      SECTIONS.forEach(function (s) {
+      ['listening', 'reading'].forEach(function (s) {
         var a = links[s], stEl = $('#st-' + s), st = n ? readState(s, n) : null;
         a.classList.remove('locked-link', 'done');
         if (!n) { a.classList.add('locked-link'); stEl.textContent = 'Type your name first'; }
@@ -87,20 +86,20 @@
     var n = storedName(), err = $('#res-error'), wait = $('#res-wait'), out = $('#res-body');
     if (!n) { location.replace('index.html'); return; }
     $('#res-who').textContent = 'Results for ' + n;
-    var rs = readState('reading', n);
-    if (!rs || !rs.submitted) {
+    var ls = readState('listening', n), rs = readState('reading', n);
+    if (!ls || !rs || !ls.submitted || !rs.submitted) {
       wait.hidden = true;
-      err.textContent = 'Your results are shown after you submit the test on this device.';
+      err.textContent = 'Your results are shown after you finish both Listening and Reading on this device.';
       return;
     }
-    post('mocktest.review', { test: TEST, name: n, reading: JSON.stringify(rs.answers || {}) })
+    post('mocktest.review', { test: TEST, name: n, listening: JSON.stringify(ls.answers || {}), reading: JSON.stringify(rs.answers || {}) })
       .then(function (env) {
         wait.hidden = true;
         if (!env.ok) { err.textContent = (env.error && env.error.message) || 'Something went wrong.'; return; }
         var total = 0, max = 0, html = '';
         env.data.sections.forEach(function (sec) {
           total += sec.correct; max += sec.total;
-          html += '<section class="q-group res-card"><h2>Reading</h2>' +
+          html += '<section class="q-group res-card"><h2>' + (sec.section === 'listening' ? 'Listening' : 'Reading') + '</h2>' +
             '<p class="res-score"><strong>' + sec.correct + ' / ' + sec.total + '</strong> correct · band <strong>' + esc(sec.band) + '</strong></p>' +
             '<table class="res-table"><thead><tr><th>Q</th><th>Your answer</th><th>Correct answer</th><th></th></tr></thead><tbody>' +
             sec.items.map(function (i) {
@@ -108,7 +107,8 @@
                 (i.given ? esc(i.given) : '<span class="blank">(blank)</span>') + '</td><td>' + esc(i.right) +
                 '</td><td class="mark" aria-label="' + (i.ok ? 'correct' : 'wrong') + '">' + (i.ok ? '✓' : '✗') + '</td></tr>';
             }).join('') + '</tbody></table>' +
-            '<p class="res-guide"><a class="btn" href="explanations.html" target="_blank" rel="noopener">Open the explanations (Vietnamese)</a></p></section>';
+            (sec.section === 'reading' ? '<p class="res-guide"><a class="btn" href="explanations.html" target="_blank" rel="noopener">Open the explanations (Vietnamese)</a></p>' : '') +
+            '</section>';
         });
         out.innerHTML = '<p class="res-score">Total: <strong>' + total + ' / ' + max + '</strong></p>' + html;
       }).catch(function () { wait.hidden = true; err.textContent = 'No connection. Check your internet and reload this page.'; });
@@ -128,6 +128,7 @@
 
     var gate = $('#gate'), gateTitle = $('#gate-title'), gateStart = $('#gate-start'), gateBack = $('#gate-back');
     var modal = $('#modal'), submitBtn = $('#submit-btn'), timerEl = $('#timer'), qpane = $('#qpane');
+    var aud = $('#aud');
     var active = false, submitting = false, awayAt = 0, timers = [];
 
     $('#gate-who').innerHTML = 'You are taking this test as <strong>' + esc(name) + '</strong>.';
@@ -164,7 +165,15 @@
         if (a) c++;
       }
       $('#answered').textContent = c;
-      $('#pb-fill').style.width = Math.round(c * 100 / TOTAL) + '%';
+      var fill = $('#pb-fill');
+      if (fill) fill.style.width = Math.round(c * 100 / TOTAL) + '%';
+      // Reading: one counter and one progress segment per passage in the bottom bar.
+      $$('.pg').forEach(function (g) {
+        var from = parseInt(g.getAttribute('data-from'), 10), to = parseInt(g.getAttribute('data-to'), 10), k = 0;
+        for (var q = from; q <= to; q++) if (isAnswered(q)) k++;
+        $('.pg-count b', g).textContent = k;
+        $('.pg-seg i', g).style.width = Math.round(k * 100 / (to - from + 1)) + '%';
+      });
       return c;
     }
     function restore() {
@@ -344,10 +353,14 @@
     }
     function finishedScreen(already) {
       active = false; body.classList.add('locked');
-      var next = { label: 'See my results and answers', href: 'results.html', primary: true };
+      var both = bothDone(name);
+      var other = SECTION === 'listening' ? 'Reading' : 'Listening';
+      var next = both ? { label: 'See my results and answers', href: 'results.html', primary: true }
+        : { label: SECTION === 'listening' ? 'Go to the Reading test' : 'Go to the start page', href: 'index.html', primary: true };
       showModal(already ? 'Your answers are already with your teacher' : 'Your answers have been sent',
         'Your teacher has your answers' + (st.auto ? ' (the test was submitted automatically: ' + esc(st.auto) + ')' : '') + '. ' +
-        'You can now see your score and the answer key.', [next]);
+        (both ? 'You have finished both tests. You can now see your score and the answer key.'
+              : 'Your score and the answer key are shown after you finish the ' + other + ' test too.'), [next]);
     }
     function send() {
       var tok = token();
@@ -372,6 +385,7 @@
       if (st.submitted || submitting) return;
       submitting = true; active = false;
       timers.forEach(clearInterval);
+      if (aud) { try { aud.pause(); } catch (e) { /* ignore */ } }
       st.pending = true; st.auto = reason || ''; save();
       send();
     }
@@ -399,6 +413,59 @@
       timers.push(setInterval(tick, 500));
     }
 
+    /* ---- Listening: four recordings in a row, each played once ---- */
+    var srcs = aud ? (aud.getAttribute('data-parts') || '').split(',') : [];
+    function audioNote(t) { $('#audio-state').textContent = t; }
+    function tapToPlay() {
+      showModal('Press to continue the audio', 'Your browser stopped the recording. Press the button to continue.',
+        [{ label: 'Continue', primary: true, run: function () { hideModal(); aud.play().catch(tapToPlay); } }]);
+    }
+    function playPart(i, pos) {
+      st.audioPart = i; st.audioPos = pos || 0; save();
+      showPart(i + 1);
+      audioNote('Part ' + (i + 1) + ' of 4 · playing');
+      aud.src = srcs[i];
+      var seek = pos || 0;
+      aud.addEventListener('loadedmetadata', function once() {
+        aud.removeEventListener('loadedmetadata', once);
+        if (seek > 1 && seek < aud.duration - 2) { try { aud.currentTime = seek; } catch (e) { /* ignore */ } }
+      });
+      var pr = aud.play();
+      if (pr && pr.catch) pr.catch(tapToPlay);
+    }
+    function startCheckTime() {
+      if (!st.checkEnd) { st.checkEnd = Date.now() + CHECK_SECONDS * 1000; save(); }
+      audioNote('The recording has finished. Check your answers.');
+      $('#check-wrap').hidden = false;
+      function tick() {
+        var left = Math.max(0, Math.ceil((st.checkEnd - Date.now()) / 1000));
+        timerEl.textContent = Math.floor(left / 60) + ':' + ('0' + (left % 60)).slice(-2);
+        timerEl.classList.toggle('low', left <= 30);
+        if (left <= 0) submit('The time to check answers was up.');
+      }
+      tick();
+      timers.push(setInterval(tick, 500));
+    }
+    function startListening(resume) {
+      aud.addEventListener('ended', function () {
+        var next = (st.audioPart || 0) + 1;
+        if (next < srcs.length) playPart(next, 0); else { st.audioPart = srcs.length; save(); startCheckTime(); }
+      });
+      aud.addEventListener('pause', function () {
+        if (active && !aud.ended && !submitting && st.audioPart < srcs.length) { var p = aud.play(); if (p && p.catch) p.catch(tapToPlay); }
+      });
+      aud.addEventListener('error', function () {
+        if (!active) return;
+        showModal('The recording did not load', 'Check your internet connection and try again.',
+          [{ label: 'Try again', primary: true, run: function () { hideModal(); playPart(st.audioPart || 0, aud.currentTime || st.audioPos || 0); } }]);
+      });
+      timers.push(setInterval(function () {
+        if (!aud.paused && !aud.ended && st.audioPart < srcs.length) { st.audioPos = Math.round(aud.currentTime); save(); }
+      }, 2000));
+      if (st.checkEnd) { showPart(srcs.length); startCheckTime(); return; }
+      playPart(resume ? (st.audioPart || 0) : 0, resume ? st.audioPos : 0);
+    }
+
     /* ---- start ---- */
     function begin(resume) {
       gate.hidden = true;
@@ -407,7 +474,7 @@
       restore();
       if (!st.started) { st.started = true; st.startedAt = Date.now(); save(); }
       history.pushState({ t: 1 }, '', location.href);
-      showPart(1); startReadingTimer();
+      if (SECTION === 'reading') { showPart(1); startReadingTimer(); } else { showPart(1); startListening(resume); }
       if (document.hidden || !document.hasFocus()) goAway();
     }
 
@@ -423,16 +490,27 @@
       if (SECTION === 'reading' && Date.now() >= st.startedAt + (parseInt(body.getAttribute('data-minutes'), 10) || 60) * 60000) {
         gate.hidden = true; body.classList.add('locked'); restore(); submit('Time was up.'); return;
       }
-      gateTitle.textContent = 'Continue the Reading test';
+      gateTitle.textContent = 'Continue the ' + (SECTION === 'reading' ? 'Reading' : 'Listening') + ' test';
       gateStart.textContent = 'Continue';
       gateBack.hidden = true;
       var warn = document.createElement('p');
       warn.className = 'name-rule';
       warn.innerHTML = 'The page was reloaded or closed, and that counts as leaving the test (<strong>' + st.leaves + ' of ' + MAX_LEAVES +
-        '</strong>). ' + 'The timer kept running.';
+        '</strong>). ' + (SECTION === 'reading' ? 'The timer kept running.' : 'The recording continues from where you stopped; what you missed is not repeated.');
       $('#gate-who').parentNode.insertBefore(warn, $('#gate-who').nextSibling);
     }
     gateStart.addEventListener('click', function () { begin(wasStarted); });
 
+    var snd = $('#sound-test');
+    if (snd) {
+      snd.addEventListener('click', function () {
+        var AC = window.AudioContext || window.webkitAudioContext, msg = $('#sound-msg');
+        if (!AC) { msg.textContent = 'Your browser cannot play the test sound.'; return; }
+        var ctx = new AC(), o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.value = 440; g.gain.value = 0.15; o.connect(g); g.connect(ctx.destination); o.start();
+        msg.textContent = 'Playing a beep… If you cannot hear it, check your headphones and volume.';
+        setTimeout(function () { o.stop(); ctx.close(); msg.textContent = 'Did you hear the beep? If not, check your headphones and volume, then test again.'; }, 1200);
+      });
+    }
   }
 })();

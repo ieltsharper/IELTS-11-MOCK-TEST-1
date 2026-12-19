@@ -1,4 +1,4 @@
-"""Builds index.html, reading.html, results.html and explanations.html from data/reading.json.
+"""Builds index.html, listening.html, reading.html, results.html and explanations.html from data/listening.json and data/reading.json.
 
 Run from anywhere:  python -X utf8 -I _generator/build.py
 The answer key is NOT part of this site: the portal marks the answers on its server.
@@ -96,6 +96,8 @@ def render_multi(g):
 
 def render_items_select(g, letters, label="Question"):
     out = [group_open(g)]
+    if g.get("img"):
+        out.append('<figure class="plan-fig"><img class="plan-img" src="%s" alt="%s"></figure>' % (esc(g["img"]), esc(g.get("imgAlt", ""))))
     if g.get("options"):
         out.append(option_list(g.get("boxTitle", ""), g["options"]))
     out.append('<div class="match-list">')
@@ -190,19 +192,19 @@ RULES = """<ul class="rules">
 <li>This is a <strong>real test</strong>. You can do it <strong>once</strong>, and you cannot go back after you submit.</li>
 <li><strong>Do not leave this page</strong>: no other tab, window or app, no dictionary, no translator, no AI. If you leave, it is counted and your teacher is told. <strong>On the third time, your test is submitted automatically.</strong></li>
 <li>Do not reload or close this page. You can select and highlight text in the test, and copy it into an answer box. Pasting anything that was not copied from the test does not work.</li>
-<li>Your teacher gets your answers and your score. <strong>You see your score and the answer key only after you have submitted the test.</strong></li>
+<li>Your teacher gets your answers and your score. <strong>You see your score and the answer key only after you have submitted both the Listening and the Reading test.</strong></li>
 </ul>"""
 
 
-def build_index(rea):
+def build_index(lis, rea):
     return head(TITLE) + """<body class="mock-home">
 """ + TOPBAR % "IELTS Harper Portal" + """<main class="container">
 <h1>IELTS 11 | MOCK TEST 1</h1>
-<p class="summary">Reading (60 minutes, 40 questions), taken in test mode.</p>
+<p class="summary">Listening (about 40 minutes, 40 questions) and Reading (60 minutes, 40 questions), taken in test mode.</p>
 <section class="q-group" id="rules-card">
 <h2>Before you start</h2>
 """ + RULES + """
-<p class="note">Use a computer and a stable internet connection. Close every other tab and program first. You will need about 1 hour.</p>
+<p class="note">Use a computer with headphones and a stable internet connection. Close every other tab and program first. Use headphones for the Listening test. You will need about 2 hours in total. Take the Listening test and the Reading test one after the other.</p>
 </section>
 <section class="q-group" id="name-card">
 <h2>Your name</h2>
@@ -218,13 +220,14 @@ def build_index(rea):
 <section class="q-group" id="tests-card">
 <h2>Choose a test</h2>
 <ul class="menu-list mock-menu">
+<li><a href="listening.html" id="go-listening" class="locked-link"><span><span class="item-title">Listening</span><span class="item-note">4 parts · 40 questions · about 40 minutes · headphones needed</span></span><span class="state" id="st-listening">Not started</span></a></li>
 <li><a href="reading.html" id="go-reading" class="locked-link"><span><span class="item-title">Reading</span><span class="item-note">3 passages · 40 questions · 60 minutes</span></span><span class="state" id="st-reading">Not started</span></a></li>
 </ul>
 <p class="note" id="home-msg" role="status"></p>
 </section>
 <section class="q-group" id="results-card" hidden>
 <h2>Your results</h2>
-<p>You have finished the test. See your score and the correct answers.</p>
+<p>You have finished both tests. See your score and the correct answers.</p>
 <a class="btn btn-primary" href="results.html" id="go-results">See my results and answers</a>
 </section>
 </main>
@@ -263,6 +266,32 @@ FOOT = """<div class="name-overlay" id="modal" hidden role="alertdialog" aria-mo
 
 # Highlight and Note tool (same as the Listening tests): the areas that can be highlighted.
 ANNOTATE = '<script src="assets/ih-annotate.js" data-roots="%s"></script>\n'
+
+
+def build_listening(data):
+    parts = data["parts"]
+    bodies = []
+    for p in parts:
+        gs = "".join(render_group(g) for g in p["groups"])
+        a, b = p["groups"][0]["from"], p["groups"][-1]["to"]
+        bodies.append('<div class="part" data-part="%d" hidden><h2 class="part-h">Part %d <span class="part-q">Questions %d–%d</span></h2>%s</div>' % (p["n"], p["n"], a, b, gs))
+    tabs = part_tabs(["Part %d" % p["n"] for p in parts], "l")
+    gate = GATE % ("Listening test",
+                   '<p>You will hear four recordings. <strong>Each recording is played once only</strong> and you cannot pause it. Answer the questions while you listen. At the end you have 2 minutes to check your answers, then the test is submitted.</p>',
+                   RULES + '<p class="sound-row"><button type="button" class="btn" id="sound-test">Test my sound</button> <span id="sound-msg" class="note"></span></p>',
+                   "Start the Listening test")
+    return (head(TITLE + " · Listening", annotate=True) + '<body class="reading mock locked" data-section="listening" data-total="40">\n' + TOPBAR % "IELTS 11 | MOCK TEST 1"
+            + '<div class="toolbar" role="region" aria-label="Test controls"><p class="toolbar-title">Listening</p>'
+            '<p class="audio-state" id="audio-state" role="status">Part 1 of 4</p>'
+            '<div class="timer-wrap" id="check-wrap" hidden><span class="timer" id="timer" role="timer">2:00</span></div>'
+            '<p class="answered"><strong id="answered">0</strong> / 40 answered</p>'
+            '<div class="actions"><button type="button" class="btn btn-primary" id="submit-btn">Submit</button></div></div>\n'
+            '<nav class="part-tabs" aria-label="Parts">' + tabs + '</nav>\n'
+            '<audio id="aud" preload="auto" data-parts="' + ",".join(p["audio"] for p in parts) + '"></audio>\n'
+            '<main class="split single"><section class="pane questions-pane" id="qpane" aria-label="Questions">' + "".join(bodies) + '</section></main>\n'
+            '<footer class="progress-bar" aria-label="Progress"><div class="pb-track" aria-hidden="true"><div class="pb-fill" id="pb-fill"></div></div>'
+            '<nav class="q-nav" aria-label="Question navigator, filled numbers are answered">' + nav_buttons() + '</nav></footer>\n'
+            + gate + FOOT + ANNOTATE % ".q-group" + '<script src="assets/mock.js" data-page="test"></script>\n</body>\n</html>\n')
 
 
 def build_reading(data):
@@ -333,8 +362,9 @@ def build_explanations(rea, expl):
 
 
 def main():
+    lis = json.loads((ROOT / "data" / "listening.json").read_text(encoding="utf8"))
     rea = json.loads((ROOT / "data" / "reading.json").read_text(encoding="utf8"))
-    files = {"index.html": build_index(rea), "reading.html": build_reading(rea), "results.html": build_results()}
+    files = {"index.html": build_index(lis, rea), "listening.html": build_listening(lis), "reading.html": build_reading(rea), "results.html": build_results()}
     expl_path = ROOT / "_generator" / "explanations.json"
     if expl_path.exists():
         files["explanations.html"] = build_explanations(rea, json.loads(expl_path.read_text(encoding="utf8")))

@@ -175,3 +175,7 @@ body.mock main.single .splitter { display: none; }
 /* Explanations page */
 .expl { border-top: 1px solid #d9d9d9; padding: 10px 0; line-height: 1.5; }
 .expl p { margin: 0 0 6px; }
+
+/* Plan or map picture in a Listening question group */
+.plan-fig { margin: 12px 0; text-align: center; }
+.plan-img { max-width: 100%; height: auto; border: 1px solid var(--line, #d9dde3); border-radius: 6px; background: #fff; }
