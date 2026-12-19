@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TITLE = "IELTS 11 | MOCK TEST 1"
+TITLE = "IELTS 11 | MOCK TEST 2"
 TOTAL = 40
 CSP = ("default-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; "
        "script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; object-src 'none'; "
@@ -199,7 +199,7 @@ RULES = """<ul class="rules">
 def build_index(lis, rea):
     return head(TITLE) + """<body class="mock-home">
 """ + TOPBAR % "IELTS Harper Portal" + """<main class="container">
-<h1>IELTS 11 | MOCK TEST 1</h1>
+<h1>IELTS 11 | MOCK TEST 2</h1>
 <p class="summary">Listening (about 40 minutes, 40 questions) and Reading (60 minutes, 40 questions), taken in test mode.</p>
 <section class="q-group" id="rules-card">
 <h2>Before you start</h2>
@@ -280,7 +280,7 @@ def build_listening(data):
                    '<p>You will hear four recordings. <strong>Each recording is played once only</strong> and you cannot pause it. Answer the questions while you listen. At the end you have 2 minutes to check your answers, then the test is submitted.</p>',
                    RULES + '<p class="sound-row"><button type="button" class="btn" id="sound-test">Test my sound</button> <span id="sound-msg" class="note"></span></p>',
                    "Start the Listening test")
-    return (head(TITLE + " · Listening", annotate=True) + '<body class="reading mock locked" data-section="listening" data-total="40">\n' + TOPBAR % "IELTS 11 | MOCK TEST 1"
+    return (head(TITLE + " · Listening", annotate=True) + '<body class="reading mock locked" data-section="listening" data-total="40">\n' + TOPBAR % "IELTS 11 | MOCK TEST 2"
             + '<div class="toolbar" role="region" aria-label="Test controls"><p class="toolbar-title">Listening</p>'
             '<p class="audio-state" id="audio-state" role="status">Part 1 of 4</p>'
             '<div class="timer-wrap" id="check-wrap" hidden><span class="timer" id="timer" role="timer">2:00</span></div>'
@@ -316,7 +316,7 @@ def build_reading(data):
     gate = GATE % ("Reading test",
                    '<p>You have <strong>60 minutes</strong> to read three passages and answer 40 questions. There is no extra time to copy answers. When the time is up, your answers are submitted automatically.</p>',
                    RULES, "Start the Reading test")
-    return (head(TITLE + " · Reading", annotate=True) + '<body class="reading mock locked" data-section="reading" data-total="40" data-minutes="60">\n' + TOPBAR % "IELTS 11 | MOCK TEST 1"
+    return (head(TITLE + " · Reading", annotate=True) + '<body class="reading mock locked" data-section="reading" data-total="40" data-minutes="60">\n' + TOPBAR % "IELTS 11 | MOCK TEST 2"
             + '<div class="toolbar" role="region" aria-label="Test controls"><p class="toolbar-title">Reading</p>'
             '<div class="timer-wrap"><span class="timer" id="timer" role="timer" aria-label="Time left">60:00</span></div>'
             '<p class="answered"><strong id="answered">0</strong> / 40 answered</p>'

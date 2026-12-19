@@ -1,11 +1,11 @@
-/* IELTS 11 | MOCK TEST 1: test mode.
+/* IELTS 11 | MOCK TEST 2: test mode.
  * Home page: name gate. Test pages: Listening (audio plays once, no pause) and Reading (60-minute timer).
  * The answer key is not on this site: the answers are sent to the portal, which marks them.
  * Leaving the page (other tab, window or app) is counted; the third time submits the test automatically. */
 (function () {
   'use strict';
 
-  var TEST = 'ielts11-mock-1';
+  var TEST = 'ielts11-mock-2';
   var API_URL = 'https://script.google.com/macros/s/AKfycbwKm1zvqca2-WO20f49M4mNW2qn9Aq4uxJZ3_bnQrErWPL5TN4jHycXZUQBDJ1W7wWg/exec';
   var NAME_KEY = 'ih-reading:name';
   var MAX_LEAVES = 3;
@@ -22,6 +22,7 @@
     return (n.length < 2 || n.length > 40 || !/\p{L}/u.test(n) || /[<>]/.test(n)) ? 'Please type your name (2-40 letters).' : '';
   }
   function storedName() { return cleanName(lsGet(NAME_KEY) || ''); }
+  /* The prefix stays ih11m1: so students who already started on this browser keep their progress after the rename to Mock 2. */
   function stateKey(section, name) { return 'ih11m1:' + section + ':' + encodeURIComponent(name.toLowerCase()); }
   function readState(section, name) {
     try { return JSON.parse(lsGet(stateKey(section, name)) || 'null'); } catch (e) { return null; }

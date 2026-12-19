@@ -1,4 +1,4 @@
-"""Writes data/reading.json: the three passages and 40 questions of IELTS 11 | MOCK TEST 1.
+"""Writes data/reading.json: the three passages and 40 questions of IELTS 11 | MOCK TEST 2.
 
 Passages and questions were copied by hand from the teacher's realieltsexams.com account
 (Seaweed = Vol 9 Test 7 P1, Plants = Vol 9 Test 11 P2, Apes = Vol 10 Test 1 P3). The passage texts come from
