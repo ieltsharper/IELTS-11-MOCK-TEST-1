@@ -208,4 +208,4 @@ body.teacher .pg-count { display: none; }
 
 /* Plan or map picture in a Listening question group */
 .plan-fig { margin: 12px 0; text-align: center; }
-.plan-img { max-width: 100%; height: auto; border: 1px solid var(--line, #d9dde3); border-radius: 6px; background: #fff; }
+.plan-img { max-width: min(100%, 560px); max-height: 65vh; width: auto; height: auto; border: 1px solid var(--line, #d9dde3); border-radius: 6px; background: #fff; }
