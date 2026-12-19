@@ -245,6 +245,22 @@ def nav_buttons():
     return "".join('<button type="button" class="nav-btn" data-nav="%d" aria-label="Question %d">%d</button>' % (n, n, n) for n in range(1, TOTAL + 1))
 
 
+def pg_footer(kind, ranges):
+    """Bottom bar: one group per passage or part. The open one shows its question chips, the others "x of n"
+    and a progress segment (refresh() in mock.js fills them). Same markup as the IELTS 8 mock."""
+    word = "Passage" if kind == "r" else "Part"
+    groups = []
+    for i, (a, b) in enumerate(ranges, 1):
+        chips = "".join('<button type="button" class="nav-btn" data-nav="%d" aria-label="Question %d">%d</button>' % (n, n, n) for n in range(a, b + 1))
+        groups.append(
+            '<div class="pg" data-from="%d" data-to="%d"><div class="pg-seg" aria-hidden="true"><i></i></div>'
+            '<div class="pg-row"><button type="button" class="part-tab pg-label" data-part="%d" aria-label="%s %d, questions %d to %d">%s %d</button>'
+            '<span class="pg-count"><b>0</b> of %d</span>'
+            '<div class="pg-chips" role="group" aria-label="%s %d questions, filled numbers are answered">%s</div></div></div>'
+            % (a, b, i, word, i, a, b, word, i, b - a + 1, word, i, chips))
+    return ('<footer class="progress-bar pg-bar" aria-label="%ss and progress">%s</footer>\n' % (word + "s", "".join(groups)))
+
+
 GATE = """<div class="name-overlay" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
 <div class="name-box">
 <h2 id="gate-title">%s</h2>
@@ -275,7 +291,6 @@ def build_listening(data):
         gs = "".join(render_group(g) for g in p["groups"])
         a, b = p["groups"][0]["from"], p["groups"][-1]["to"]
         bodies.append('<div class="part" data-part="%d" hidden><h2 class="part-h">Part %d <span class="part-q">Questions %d–%d</span></h2>%s</div>' % (p["n"], p["n"], a, b, gs))
-    tabs = part_tabs(["Part %d" % p["n"] for p in parts], "l")
     gate = GATE % ("Listening test",
                    '<p>You will hear four recordings. <strong>Each recording is played once only</strong> and you cannot pause it. Answer the questions while you listen. At the end you have 2 minutes to check your answers, then the test is submitted.</p>',
                    RULES + '<p class="sound-row"><button type="button" class="btn" id="sound-test">Test my sound</button> <span id="sound-msg" class="note"></span></p>',
@@ -286,11 +301,9 @@ def build_listening(data):
             '<div class="timer-wrap" id="check-wrap" hidden><span class="timer" id="timer" role="timer">2:00</span></div>'
             '<p class="answered"><strong id="answered">0</strong> / 40 answered</p>'
             '<div class="actions"><button type="button" class="btn btn-primary" id="submit-btn">Submit</button></div></div>\n'
-            '<nav class="part-tabs" aria-label="Parts">' + tabs + '</nav>\n'
             '<audio id="aud" preload="auto" data-parts="' + ",".join(p["audio"] for p in parts) + '"></audio>\n'
             '<main class="split single"><section class="pane questions-pane" id="qpane" aria-label="Questions">' + "".join(bodies) + '</section></main>\n'
-            '<footer class="progress-bar" aria-label="Progress"><div class="pb-track" aria-hidden="true"><div class="pb-fill" id="pb-fill"></div></div>'
-            '<nav class="q-nav" aria-label="Question navigator, filled numbers are answered">' + nav_buttons() + '</nav></footer>\n'
+            + pg_footer("l", [(p["groups"][0]["from"], p["groups"][-1]["to"]) for p in parts])
             + gate + FOOT + ANNOTATE % ".q-group" + '<script src="assets/mock.js" data-page="test"></script>\n</body>\n</html>\n')
 
 
@@ -312,7 +325,6 @@ def build_reading(data):
             '<div class="splitter" role="separator" aria-orientation="vertical" aria-label="Resize the passage and the questions" tabindex="0"></div>'
             '<section class="pane questions-pane" aria-label="Questions"><p class="spend">You should spend about 20 minutes on <strong>Questions %d–%d</strong>, which are based on Reading Passage %d.</p>%s</section></div></div>'
             % (p["n"], p["n"], p["n"], esc(p["title"]), sub, "".join(paras), first, last, p["n"], qs))
-    tabs = part_tabs(["Passage %d" % p["n"] for p in ps], "r")
     gate = GATE % ("Reading test",
                    '<p>You have <strong>60 minutes</strong> to read three passages and answer 40 questions. There is no extra time to copy answers. When the time is up, your answers are submitted automatically.</p>',
                    RULES, "Start the Reading test")
@@ -321,10 +333,8 @@ def build_reading(data):
             '<div class="timer-wrap"><span class="timer" id="timer" role="timer" aria-label="Time left">60:00</span></div>'
             '<p class="answered"><strong id="answered">0</strong> / 40 answered</p>'
             '<div class="actions"><button type="button" class="btn btn-primary" id="submit-btn">Submit</button></div></div>\n'
-            '<nav class="part-tabs" aria-label="Passages">' + tabs + '</nav>\n'
             '<main class="parts" id="qpane">' + "".join(panes) + '</main>\n'
-            '<footer class="progress-bar" aria-label="Progress"><div class="pb-track" aria-hidden="true"><div class="pb-fill" id="pb-fill"></div></div>'
-            '<nav class="q-nav" aria-label="Question navigator, filled numbers are answered">' + nav_buttons() + '</nav></footer>\n'
+            + pg_footer("r", [(p["groups"][0]["from"], p["groups"][-1]["to"]) for p in ps])
             + gate + FOOT + ANNOTATE % ".passage, .q-group" + '<script src="assets/mock.js" data-page="test"></script>\n</body>\n</html>\n')
 
 

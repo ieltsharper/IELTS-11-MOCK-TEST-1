@@ -172,6 +172,36 @@ body.mock main.single .splitter { display: none; }
 .res-table .blank { color: var(--muted); font-style: italic; }
 .res-guide { margin: 1rem 0 0; }
 
+/* Question numbers: the badge sits inside the left edge of its answer box, centred on the box. */
+.qn { vertical-align: middle; line-height: 1; }
+.content li, .content p { line-height: 2.1; }
+.gap { position: relative; display: inline-flex; align-items: center; vertical-align: middle; gap: 0; }
+.gap .qn { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); z-index: 1; pointer-events: none; }
+.gap input[type='text'], .gap select { height: 2.2rem; box-sizing: border-box; padding: 0 8px 0 calc(1.9em + 14px); }
+.gap input[type='text'] { width: 10.5em; }
+.match-row { align-items: center; }
+.match-input select { height: 2.2rem; }
+.progress-bar .nav-btn { display: inline-grid; place-items: center; padding: 0; line-height: 1; }
+
+/* ---- Reading: passages live in the bottom bar. The open passage shows its question numbers, the others show "x of n". ---- */
+.pg-bar { display: flex; align-items: flex-end; justify-content: center; flex-wrap: wrap; gap: 6px 22px; padding: 6px 16px 8px; }
+.pg { display: flex; flex-direction: column; gap: 5px; }
+.pg-seg { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.pg-seg i { display: block; width: 0; height: 100%; background: var(--brand); transition: width 0.2s ease; }
+.pg-row { display: flex; align-items: center; gap: 10px; }
+.pg-label { text-transform: uppercase; letter-spacing: 0.02em; font-size: 0.8rem; padding: 4px 10px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--heading); }
+.pg-label:hover { background: var(--brand-soft); }
+.pg-label.active { background: transparent; color: var(--brand); border-color: var(--brand); }
+.pg-count { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+.pg-count b { color: var(--heading); }
+.pg-chips { display: none; gap: 4px; flex-wrap: wrap; }
+.pg:has(.pg-label.active) .pg-chips { display: flex; }
+.pg:has(.pg-label.active) .pg-count { display: none; }
+body.teacher .pg-count { display: none; }
+
+/* ---- Titles of notes, tables and boxes inside the questions are centred ---- */
+.n-title, .box-title { text-align: center; }
+
 /* Explanations page */
 .expl { border-top: 1px solid #d9d9d9; padding: 10px 0; line-height: 1.5; }
 .expl p { margin: 0 0 6px; }
