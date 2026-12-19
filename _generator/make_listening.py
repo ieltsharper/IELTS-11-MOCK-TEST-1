@@ -18,7 +18,7 @@ p1 = {
             {"k": "b", "t": "Example: area where property required: Huddersfield"},
             {"k": "h", "t": "Personal details"},
             {"k": "b", "t": "Name: Mary King"},
-            {"k": "b", "t": "Address: 1 [[1]] Avenue, Barnsley"},
+            {"k": "b", "t": "Address: [[1]] Avenue, Barnsley"},
             {"k": "b", "t": "Postcode: [[2]]"},
             {"k": "b", "t": "Phone no.: [[3]] (between 8.00 am and 3.30 pm)"},
             {"k": "h", "t": "Details of property wanted"},
